@@ -1,0 +1,21 @@
+---
+// Port of norva_icon(): inline a Muse icon (24 grid, currentColor) so the colour comes
+// from CSS. The root SVG is marked decorative; callers say the meaning in text.
+interface Props {
+  name: string;
+}
+
+const icons = import.meta.glob('../assets/icons/icon-*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const key = Object.keys(icons).find((path) => path.endsWith(`/icon-${Astro.props.name}.svg`));
+const raw = key ? icons[key] : '';
+const svg = raw
+  ? raw.replace('<svg ', '<svg class="icon" aria-hidden="true" focusable="false" ')
+  : '';
+---
+
+<Fragment set:html={svg} />

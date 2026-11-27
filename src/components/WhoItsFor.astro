@@ -1,0 +1,41 @@
+---
+// Who it's for: three audiences in a scroll-snap track. Buttons appear only with JS;
+// without it the track is still a keyboard-scrollable region.
+// Photos: Muse, generated for this site (logged in .agent/state.md).
+import { audiences } from '../data/site';
+---
+
+<section id="who-its-for" class="section bg-light" aria-labelledby="who-title" data-in-view>
+  <div class="container flex flex-col gap-48">
+    <div class="grid-2 grid-1-m items-end gap-32">
+      <div class="flex flex-col items-start gap-24">
+        <p class="text-14 uppercase font-medium t-0-1 text-primary-dark">Who it’s for</p>
+        <h2 id="who-title">Three sides. <span class="accent">One deal.</span></h2>
+      </div>
+      <div class="flex items-end justify-between gap-24 flex-wrap">
+        <p class="text-18 max-w-448">Vendors get paid, partners keep the terms buyers expect, and buyers keep their cash.</p>
+        <div class="who-controls">
+          <button class="who-btn" type="button" data-carousel-prev aria-controls="who-track" aria-label="Previous audience">
+            <span aria-hidden="true">&larr;</span>
+          </button>
+          <button class="who-btn" type="button" data-carousel-next aria-controls="who-track" aria-label="Next audience">
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ul id="who-track" class="who-track list-reset" tabindex="0" aria-label="Audiences" data-carousel>
+      {audiences.map((audience) => (
+        <li class="who-card bg-ultra-light">
+          <img class="who-img" src={audience.img} width="1280" height="1600" alt={audience.alt} loading="lazy" decoding="async" />
+          <div class="who-body flex flex-col gap-8">
+            <h3 class="h5">{audience.title}</h3>
+            <p class="text-14">{audience.copy}</p>
+            <a class="who-link" href="#book-a-demo">Book a demo <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

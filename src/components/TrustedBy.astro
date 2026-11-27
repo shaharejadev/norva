@@ -1,0 +1,23 @@
+---
+// Trusted-by strip: two concept figures on cream, digits roll in once when the strip
+// scrolls into view.
+import Odometer from './Odometer.astro';
+import { stats } from '../data/site';
+---
+
+<section id="trusted-by" class="section bg-ultra-light flex flex-col" aria-labelledby="trusted-title" data-in-view>
+  <div class="container grid-2 grid-1-m items-center gap-32">
+    <h2 id="trusted-title" class="h4 max-w-448">Built for deals that cross borders.</h2>
+    <div class="grid-2">
+      {stats.map((stat) => (
+        <div class="stat flex flex-col gap-8">
+          <p class="stat-figure text-64 font-semibold lh-1">
+            <span class="visually-hidden">{stat.value}</span>
+            <Odometer value={stat.value} />
+          </p>
+          <p class="text-14">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

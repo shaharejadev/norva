@@ -1,0 +1,48 @@
+---
+// Features (black) plus FAQ. Icons: Muse set, inlined so currentColor applies.
+// The 73% lead-in is a concept figure from the brief and is labelled as an example.
+import Icon from './Icon.astro';
+import { features, faq } from '../data/site';
+---
+
+<section id="features" class="section bg-ultra-dark" aria-labelledby="features-title" data-in-view>
+  <div class="container flex flex-col gap-64">
+    <div class="grid-2 grid-1-l items-end gap-32">
+      <div class="flex flex-col items-start gap-24">
+        <p class="text-14 uppercase font-medium t-0-1 text-primary-light">Features</p>
+        <h2 id="features-title" class="max-w-448">Everything a term deal needs. <span class="accent">One place.</span></h2>
+      </div>
+      <div class="flex items-end gap-24 flex-wrap">
+        <p class="feature-stat font-semibold lh-1 t--0-1">73%<span class="text-14 font-normal">*</span></p>
+        <p class="text-14 max-w-288">of B2B deals stall on budget timing. Norva moves the payment out of the way of the sale.<br /><span class="text-12">*Example figure.</span></p>
+      </div>
+    </div>
+
+    <div class="grid-auto-3 gap-24">
+      {features.map((feature) => (
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <Icon name={feature.icon} />
+          </span>
+          <h3 class="h5">{feature.title}</h3>
+          <p class="text-14">{feature.copy}</p>
+        </article>
+      ))}
+    </div>
+
+    <div id="faq" class="faq grid-2 grid-1-l gap-48">
+      <div class="flex flex-col items-start gap-16">
+        <h3 class="h3">Questions, answered.</h3>
+        <p class="text-14 max-w-320">Anything else, ask on the demo.</p>
+      </div>
+      <div>
+        {faq.map((item) => (
+          <details class="faq-item" name="faq">
+            <summary>{item.q}</summary>
+            <div class="faq-answer"><p>{item.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

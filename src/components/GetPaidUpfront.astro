@@ -1,0 +1,41 @@
+---
+// Get paid upfront: the vendor side, with the concept figures shown separately.
+// Figures come from the design brief and are labelled examples, not a calculation.
+import Odometer from './Odometer.astro';
+import { figures } from '../data/site';
+---
+
+<section id="get-paid-upfront" class="section bg-ultra-light" aria-labelledby="payout-title" data-in-view>
+  <div class="container grid-3-2 grid-1-l items-center gap-64">
+    <div class="flex flex-col items-start gap-24">
+      <p class="text-14 uppercase font-medium t-0-1 text-primary-dark">Get paid upfront</p>
+      <h2 id="payout-title" class="max-w-448">The deal closes. <span class="accent">You get paid.</span></h2>
+      <p class="text-18 max-w-448">Norva funds the invoice, so vendors stop waiting on net terms. Buyers pay over time, on a schedule that suits them.</p>
+      <ul class="list-reset flex flex-col gap-12 max-w-448">
+        <li class="payout-point text-16">Paid when the deal closes</li>
+        <li class="payout-point text-16">Norva carries the payment plan</li>
+        <li class="payout-point text-16">One facility, every buyer</li>
+      </ul>
+      <a class="btn btn-l" href="#book-a-demo">Book a demo</a>
+    </div>
+
+    <article class="payout-card bg-ultra-dark pad-32 rad-28 flex flex-col gap-24" aria-label="Example deal figures">
+      <div class="flex items-center justify-between gap-16">
+        <p class="text-14 font-medium">Example figures</p>
+        <span class="plan-chip text-12 uppercase t-0-1">Example</span>
+      </div>
+      <dl class="payout-list list-reset">
+        {figures.map((figure) => (
+          <div class={`payout-row${figure.lime ? ' payout-row-lime' : ''}`}>
+            <dt class="text-14">{figure.label}</dt>
+            <dd class="payout-figure">
+              <span class="visually-hidden">{figure.value}</span>
+              <Odometer value={figure.value} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="text-12">Concept figures, shown separately. Terms confirmed at booking.</p>
+    </article>
+  </div>
+</section>

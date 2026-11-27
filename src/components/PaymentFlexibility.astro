@@ -1,0 +1,51 @@
+---
+// Payment flexibility: one plan, monthly or quarterly billing chosen with a native radio
+// group. The quarterly total is not confirmed yet, so the price shown is always the
+// monthly rate.
+---
+
+<section id="payment-flexibility" class="section bg-light" aria-labelledby="payment-title">
+  <div class="container grid-3-2 grid-1-l items-center gap-64">
+    <div class="flex flex-col items-start gap-24">
+      <p class="text-14 uppercase font-medium t-0-1">Payment flexibility</p>
+      <h2 id="payment-title" class="max-w-448">One plan. Two ways to pay.</h2>
+      <p class="text-18 max-w-448">Buyers spread the cost month by month or by the quarter. Vendors are paid upfront either way.</p>
+      <ul class="list-reset flex flex-col gap-16 w-full max-w-448">
+        <li class="plan-term">Up to 24 months</li>
+        <li class="plan-term">Monthly or quarterly billing</li>
+        <li class="plan-term">One plan, no tiers</li>
+      </ul>
+    </div>
+
+    <article class="plan-card bg-ultra-light flex flex-col gap-24 pad-32 rad-28" aria-label="Growth plan example">
+      <div class="flex items-center gap-12">
+        <p class="text-14 font-medium">Growth plan</p>
+        <span class="plan-chip text-12 uppercase t-0-1">Example</span>
+      </div>
+
+      <p class="flex items-baseline gap-8 lh-1">
+        <span class="text-56 font-semibold">$2,000</span>
+        <span class="text-14">/month</span>
+      </p>
+
+      <fieldset class="plan-toggle">
+        <legend class="visually-hidden">Billing schedule</legend>
+        <span class="plan-thumb" aria-hidden="true"></span>
+        <label>
+          <input type="radio" name="billing" value="monthly" checked />
+          <span>Monthly</span>
+        </label>
+        <label>
+          <input type="radio" name="billing" value="quarterly" />
+          <span>Quarterly</span>
+        </label>
+      </fieldset>
+
+      <p class="plan-note-monthly text-14">Billed monthly. Term up to 24 months.</p>
+      <p class="plan-note-quarterly text-14">Billed every three months. Quarterly amount confirmed at booking.</p>
+
+      <a class="btn btn-l w-full" href="#book-a-demo">Book a demo</a>
+      <p class="text-12">Example pricing. Terms confirmed at booking.</p>
+    </article>
+  </div>
+</section>

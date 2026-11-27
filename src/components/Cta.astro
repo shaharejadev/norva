@@ -1,0 +1,68 @@
+---
+// CTA (book a demo): mist photo field, one sentence, and the demo form.
+// The form posts to /api/demo (Resend), then returns to #book-a-demo with a status
+// flag. Both status states live in the HTML and are toggled on arrival.
+---
+
+<section id="book-a-demo" class="section cta bg-dark" aria-labelledby="cta-title">
+  <div class="container grid-2 grid-1-l items-center gap-64">
+    <div class="flex flex-col items-start gap-24">
+      <p class="text-14 uppercase font-medium t-0-1 text-primary-light">Book a demo</p>
+      <h2 id="cta-title" class="max-w-448">See it on <span class="accent">your numbers.</span></h2>
+      <p class="text-18 max-w-448">Twenty minutes, one real deal. What the vendor gets upfront, what the buyer pays over time.</p>
+      <ul class="list-reset flex flex-wrap gap-12">
+        <li class="cta-point text-14">No slides</li>
+        <li class="cta-point text-14">Your deal, modelled</li>
+        <li class="cta-point text-14">Terms confirmed at booking</li>
+      </ul>
+    </div>
+
+    <div class="demo-panel bg-ultra-light rad-28 pad-32 flex flex-col gap-24">
+      <div class="flex flex-col gap-12" role="status" data-demo-thanks hidden>
+        <h3 class="h4">Thanks. Request received.</h3>
+        <p class="text-16">We’ll be in touch to book a time.</p>
+      </div>
+
+      <div class="flex flex-col gap-8" data-demo-form>
+        <h3 class="h5">Book a demo</h3>
+        <p class="text-14">Tell us where to reach you.</p>
+      </div>
+
+      <p class="demo-error text-14" role="alert" data-demo-error hidden>Something went wrong. Please try again.</p>
+
+      <form class="flex flex-col gap-16" action="/api/demo" method="post" data-demo-form>
+        <p class="field">
+          <label class="field-label" for="demo-name">Name</label>
+          <input class="field-input" id="demo-name" name="name" type="text" autocomplete="name" required />
+        </p>
+        <p class="field">
+          <label class="field-label" for="demo-email">Work email</label>
+          <input class="field-input" id="demo-email" name="email" type="email" autocomplete="email" required />
+        </p>
+        <p class="field">
+          <label class="field-label" for="demo-company">Company <span class="field-optional">Optional</span></label>
+          <input class="field-input" id="demo-company" name="company" type="text" autocomplete="organization" />
+        </p>
+        <p class="field field-hp" aria-hidden="true">
+          <label for="demo-website">Website</label>
+          <input id="demo-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </p>
+        <button class="btn btn-l w-full" type="submit">Request a demo</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const state = new URLSearchParams(window.location.search).get('demo');
+    if (state === 'thanks') {
+      document.querySelectorAll('[data-demo-form]').forEach((el) => el.setAttribute('hidden', ''));
+      const thanks = document.querySelector('[data-demo-thanks]');
+      if (thanks) thanks.removeAttribute('hidden');
+    } else if (state === 'error') {
+      const error = document.querySelector('[data-demo-error]');
+      if (error) error.removeAttribute('hidden');
+    }
+  })();
+</script>

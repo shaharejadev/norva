@@ -1,0 +1,30 @@
+---
+// Head parity with the WordPress theme (functions.php wp_head + document_title_parts).
+// No emoji scripts, no block-library CSS, no generator tag.
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preload" href="/assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/img/hero-moss.webp" as="image" fetchpriority="high" />
+    <meta name="description" content={description} />
+    <link rel="stylesheet" href="/assets/css/framework.css" />
+    <link rel="stylesheet" href="/assets/css/project.css" />
+    <script src="/assets/js/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

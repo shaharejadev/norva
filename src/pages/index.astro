@@ -1,0 +1,30 @@
+---
+// Norva one-page site. Sections follow the order in DESIGN.md.
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import TrustedBy from '../components/TrustedBy.astro';
+import PaymentFlexibility from '../components/PaymentFlexibility.astro';
+import GetPaidUpfront from '../components/GetPaidUpfront.astro';
+import WhoItsFor from '../components/WhoItsFor.astro';
+import Features from '../components/Features.astro';
+import Cta from '../components/Cta.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="NORVA® | AI financing for software and hardware sales"
+  description="NORVA offers AI financing for software and hardware sales: vendors get paid upfront, buyers get flexible terms. Book a demo."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <TrustedBy />
+    <PaymentFlexibility />
+    <GetPaidUpfront />
+    <WhoItsFor />
+    <Features />
+    <Cta />
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,17 @@
+---
+// Port of norva_odometer(): each digit is a column holding a strip 0..9 that rolls to
+// its value (odo-dN sets --d). Visible markup is aria-hidden; callers print the plain
+// value in a .visually-hidden span for assistive tech.
+interface Props {
+  value: string;
+}
+
+const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const chars = [...Astro.props.value];
+---
+
+<span class="odo" aria-hidden="true">{chars.map((char) => /[0-9]/.test(char) ? (
+  <span class="odo-col"><span class={`odo-strip odo-d${char}`}>{digits.map((n) => <span>{n}</span>)}</span></span>
+) : (
+  <span class="odo-sep">{char}</span>
+))}</span>

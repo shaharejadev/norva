@@ -1,0 +1,21 @@
+---
+// Site header: floating glass bar, hides on scroll down.
+// Layout (inline or popover menu) is chosen by site.js, never a fixed breakpoint.
+import { navLinks } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="header-inner bg-ultra-dark">
+    <a class="site-logo" href="/" aria-label="NORVA home">NORVA<sup>®</sup></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {navLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn-s header-cta" href="#book-a-demo">Book a demo</a>
+  </div>
+</header>
