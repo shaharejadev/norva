@@ -1,5 +1,5 @@
 Updated: 2026-11-27 by Claude Code / Haiku 5.5
-Project: Norva, AI B2B financing website (software and hardware) | Goal: Book a demo | Live: Vercel project `norva` | Browser floor: Baseline widely available
+Project: Norva, AI B2B financing website (software and hardware) | Goal: Book a demo | Live: https://norva-theta.vercel.app (Vercel project `norva`) | Browser floor: Baseline widely available
 Stack: Astro 7 (static) + `@astrojs/vercel` (one on-demand route), repo `shaharejadev/norva` (public) | Direction: A Moss Night (DESIGN.md)
 Decisions:
 - 2026-11-27 origin: built first as a WordPress classic theme at `.../Local Sites/norva/app/public/wp-content/themes/norva`; the design, copy and assets were approved there
